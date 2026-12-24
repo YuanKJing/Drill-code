@@ -15,7 +15,7 @@ Drill is a framework for coding agents that learn robot programs by trial and er
 
 ## Usage
 
-Drill runs on Linux with an NVIDIA GPU, on top of [RAX](https://github.com/robot-agent-exploration/rax) (branch `dexjoco/native`, commit `4b577aa`) and [DexJoCo](https://github.com/brave-eai/dexjoco).
+Drill runs on Linux with an NVIDIA GPU, on top of [DexJoCo](https://github.com/brave-eai/dexjoco).
 
 ```bash
 # prepare a workspace for one task
@@ -26,10 +26,6 @@ bash imprint/harness/dexjoco_long/launch_drill.sh <root> bimanual_hanoi7_wide ru
 ```
 
 The header of each script lists the inputs it needs. A full setup guide will come with the complete code.
-
-## Acknowledgements
-
-Drill builds on [RAX](https://github.com/robot-agent-exploration/rax) (Apache-2.0) and [DexJoCo](https://github.com/brave-eai/dexjoco) (MIT). `fastosc.py` and `hand_kinematics.xml` are derived from DexJoCo; see its [license](LICENSES/DexJoCo-MIT.txt).
 
 ## Citation
 
