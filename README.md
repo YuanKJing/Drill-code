@@ -4,6 +4,12 @@
 
 Drill is a framework for coding agents that learn robot programs by trial and error. When a robot fails late in a task, retesting an edit can mean replaying every earlier step. Drill lets the agent retest only that stage from a saved rest state, and lets the program retry a missed grasp in place without a model call. See the [project page](https://yuankjing.github.io/Drill-project-page/) for the method and demonstrations.
 
+## Method
+
+From one or a few demos, a coding agent writes a program whose stages can each be checked, paused and resumed.
+
+[![Drill learns a task in five steps: learn, check, drill, retry, run](assets/drill-method.webp)](https://yuankjing.github.io/Drill-project-page/#method)
+
 ## What is included
 
 | Part | What it contains | Path |
