@@ -20,7 +20,7 @@ insertion end); tray: hole axis at the tray bottom (the hand grips the hole bloc
 is mostly where the hand grips). Held tracks are compared with the object point that was under the grasp point at
 the grasp step. Yaw errors are taken modulo the object's true symmetry.
 
-    PYTHONPATH=/home/ywang/rax/imprint /home/ywang/rax/rax-dexjoco/runtime/envs/dexjoco/bin/python \
+    PYTHONPATH=harness-src/imprint "$NEWSTRUCT_RAX/runtime/envs/dexjoco/bin/python" \
         -m newstruct.brief.validate [--task hanoi|assembly|all] [--replayed] [--verbose]
     ... -m newstruct.brief.validate --calibrated-brief hanoi --out brief_operator.json   # truth-widened priors
 """
@@ -36,7 +36,11 @@ import numpy as np
 from . import events, priors, relative
 from .demo import FINGERS, SIDES, from_arrays, load, wrap
 
-DEMOS = Path("/home/ywang/rax/runtime-dexjoco/reference-demos/dexjoco")
+DEMOS = Path(
+    __import__("os").environ.get("D11_DEMOS")
+    or __import__("os").environ.get("DRILL_DEXJOCO_DEMOS")
+    or (Path.home() / "rax/runtime-dexjoco/reference-demos/dexjoco")
+)
 TASK_DIRS = {"hanoi": "bimanual_hanoi_random", "assembly": "bimanual_assembly_random"}
 ENV = {"hanoi": "bimanual_hanoi", "assembly": "bimanual_assembly"}
 PEG_AXIS_LOCAL = np.array([0.0, 0.0, 1.0])   # peg body z = long axis (collision cylinder along local z)

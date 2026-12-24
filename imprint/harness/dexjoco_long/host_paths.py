@@ -26,21 +26,33 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parents[2]
+_HOME_RAX = Path.home() / 'rax'
+
+
+def _default_checkout():
+    return os.environ.get('DRILL_RAX_DEXJOCO') or str(_HOME_RAX / 'rax-dexjoco')
+
+
+def _default_demos_root():
+    return Path(os.environ.get('DRILL_DEXJOCO_DEMOS') or (_HOME_RAX / 'runtime-dexjoco/reference-demos/dexjoco'))
+
+
 DEFAULTS = {
-    'LONG_SOURCE_CHECKOUT': '/home/ywang/assembly-manual-20261203/drill/checkout',
-    'LONG_ENVS': '/home/ywang/rax/runtime-dexjoco/envs',
-    'LONG_HARNESS_SRC': '/data/ywang/demo3-20261208/src/imprint',
-    'LONG_DEXJOCO_SRC': '/home/ywang/rax/DexJoCo',
-    'LONG_MICROWAVE_DEMOS': '/data/ywang/mw-claude-20261207/drill-r1/runtime/reference-demos/dexjoco/bimanual_microwave_cook',
-    'LONG_HANOI_DEMOS': '/home/ywang/rax/runtime-dexjoco/reference-demos/dexjoco/bimanual_hanoi_random',
+    'LONG_SOURCE_CHECKOUT': _default_checkout(),
+    'LONG_ENVS': os.environ.get('DRILL_DEXJOCO_ENVS') or str(Path(_default_checkout()) / 'runtime/envs'),
+    'LONG_HARNESS_SRC': str(REPO_ROOT / 'harness-src/imprint'),
+    'LONG_DEXJOCO_SRC': os.environ.get('DRILL_DEXJOCO_SRC') or str(Path(_default_checkout()) / 'DexJoCo'),
+    'LONG_MICROWAVE_DEMOS': str(_default_demos_root() / 'bimanual_microwave_cook'),
+    'LONG_HANOI_DEMOS': str(_default_demos_root() / 'bimanual_hanoi_random'),
     'LONG_COOK_PACK_GOAL': str(HERE / 'goals/cook_pack_goal.jpg'),
     'LONG_STACK6_GOAL': str(HERE / 'goals/stack6_goal.jpg'),
-    # operator tests only
-    'LONG_REF_COOK_PACK_RUNS': '/data/ywang/demo3-20261208/runs/final2',
-    'LONG_REF_SERVE_RUNS': '/data/ywang/mw-serve-20261208/probes/c_final',
-    'LONG_REF_MICROWAVE_CANDIDATES': '/home/ywang/rax/runtime-dexjoco/reference-demos/dexjoco/bimanual_microwave_cook/candidates',
-    'LONG_REF_HANOI_DATA': '/home/ywang/rax/imprint/analysis/ideas2/check3/data',
-    'LONG_REF_PACK_DEMO': '/data/ywang/demo3-20261208/probes/pb_demos/bucket_pick_demo_10_2026-03-10_18-19-00_120725.npz',
+    # operator tests only (optional; set via environment when running operator reference checks)
+    'LONG_REF_COOK_PACK_RUNS': '',
+    'LONG_REF_SERVE_RUNS': '',
+    'LONG_REF_MICROWAVE_CANDIDATES': '',
+    'LONG_REF_HANOI_DATA': '',
+    'LONG_REF_PACK_DEMO': '',
 }
 INPUTS = tuple(k for k in DEFAULTS if not k.startswith('LONG_REF_'))
 REFERENCE = tuple(k for k in DEFAULTS if k.startswith('LONG_REF_'))
@@ -49,13 +61,16 @@ COOK_PACK_GOAL_SHA = 'abaf921825edaa95a6c15c56b9ee09ec2e5d2bf00aaf12ee4f57c8b951
 
 
 def get(name):
-    return Path(os.environ.get(name) or DEFAULTS[name])
+    val = os.environ.get(name) or DEFAULTS[name]
+    return Path(val) if val else Path()
 
 
 def export():
     """Put every resolved input into this process's environment (the per-task scripts called from here read them)."""
     for name in DEFAULTS:
-        os.environ[name] = str(get(name))
+        val = os.environ.get(name) or DEFAULTS[name]
+        if val:
+            os.environ[name] = str(Path(val))
 
 
 def code_top():
@@ -66,7 +81,7 @@ def code_top():
 def fixed_hide(root=None):
     """The launchers' fixed deny list (launch_drill.sh; paths that exist)."""
     home = Path.home()
-    out = [home / 'rax', Path('/data/ywang'), home / '.config/rax', home / '.config/rax-newstruct', home / '.config/rax-newstruct-official',
+    out = [home / 'rax', home / '.config/rax', home / '.config/rax-newstruct', home / '.config/rax-newstruct-official',
            home / 'rapid_port']
     for pattern in ('microwave-pilot-*', 'assembly-manual-*', 'assembly-original-*', 'assembly-guidance-*', 'block-stack-*', 'cook-pack-*',
                     'dexjoco11-*', 'dexjoco-long-*', 'hanoi7-*'):
@@ -80,7 +95,13 @@ def in_use():
     """Operator paths in use on this host that a learner must not read: the code, every input of a launch, the test
     reference data (the environments are not in it: RAX lets the learner's processes use the interpreters)."""
     paths = [Path(p) for p in (os.environ.get('LONG_HIDE_EXTRA') or '').split()]
-    paths += [code_top()] + [get(k) for k in DEFAULTS if k not in ('LONG_ENVS', 'LONG_DEXJOCO_SRC')]
+    paths.append(code_top())
+    for k in DEFAULTS:
+        if k in ('LONG_ENVS', 'LONG_DEXJOCO_SRC'):
+            continue
+        val = os.environ.get(k) or DEFAULTS[k]
+        if val:
+            paths.append(Path(val))
     return [p for p in paths if p.exists()]
 
 

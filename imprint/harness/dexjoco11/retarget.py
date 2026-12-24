@@ -72,9 +72,9 @@ EDITS = {
          '            d11.install(self)  # the operator\'s latched sub-goal record (d11.py)\n'
          '        self.steps = 0\n', 1)],
     'bridge/ctx_shim.py': [
-        ('RAX = Path(os.environ.get("NEWSTRUCT_RAX") or "/home/ywang/rax/rax-dexjoco")  # as newstruct.sim.RAX\n',
+        ('RAX = Path(os.environ.get("NEWSTRUCT_RAX") or os.environ.get("DRILL_RAX_DEXJOCO") or (Path.home() / "rax/rax-dexjoco"))  # as newstruct.sim.RAX\n',
          'from newstruct.d11_tasks import NAMES as D11  # noqa: E402  official rand_obj tasks (harness/dexjoco11)\n'
-         'RAX = Path(os.environ.get("NEWSTRUCT_RAX") or "/home/ywang/rax/rax-dexjoco")  # as newstruct.sim.RAX\n', 1),
+         'RAX = Path(os.environ.get("NEWSTRUCT_RAX") or os.environ.get("DRILL_RAX_DEXJOCO") or (Path.home() / "rax/rax-dexjoco"))  # as newstruct.sim.RAX\n', 1),
         (PAIR, PAIR_D11, 1)],
     'practice.py': [
         ('from .runtime import Params, Program, run, segments\n',

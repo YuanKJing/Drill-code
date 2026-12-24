@@ -30,8 +30,7 @@ One recipe per task, each calling the task's OWN existing code (nothing of it is
   arranged-scene patches and ``long_patch.py`` (the maker of ``makers/cook_deliver.py``, the FAST sentence, the rest
   limits of a hot dog lying in the microwave).
 
-Roots are made on the solid-state disk for a launch (``/home/ywang/dexjoco-long-<task>-<run>``) and under
-``/data/ywang/dexjoco-long-dev/`` for tests.
+Roots are created in any user-chosen writable directory outside a git tree (for example ``~/runs/dexjoco-long-<task>``).
 
 Every input path is ``host_paths.py``'s: an environment variable ``LONG_...`` or, unset, the path on the host the
 suite was built on (``python3 -B host_paths.py show``; ``check_host.sh`` checks them on a new host).

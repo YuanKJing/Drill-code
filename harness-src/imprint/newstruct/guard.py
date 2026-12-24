@@ -11,8 +11,8 @@ audit hook (which cannot be removed once added) and a wrapper of ``builtins.__im
   Everything our runtime, search and the simulator do outside program calls, or inside a gateway, is not restricted.
 - **Files (a).** The program may open, list and change files under its workspace, and read (only) the Python
   installation it runs on (``sys.prefix``: the standard library and site-packages) and the newstruct runtime core
-  (``motion``, ``robot``, ``runtime``, ``library``). Nothing else: no file under /home/ywang/rax outside the workspace,
-  /home/ywang/rapid_port, the DexJoCo sources, the RAX checkout, the session's operator files.
+  (``motion``, ``robot``, ``runtime``, ``library``). Nothing else: no operator files outside the workspace,
+  no DexJoCo sources, no RAX checkout, and no session operator files.
 - **Imports (b).** Never ``dexjoco*``, ``mujoco*``, ``dexjoco_openpi_client``, gym(nasium), RAX ``services``/``harness``,
   ``ctypes``, or a ``newstruct`` module other than the core (``newstruct.sim``, ``.search``, ``.bridge.*``,
   ``.service``, ``.guard``, ``.brief`` ...), directly or through a library, loaded or not. A block's own ``import``

@@ -3,7 +3,7 @@ added (two include lines), written into a folder of symbolic links to every entr
 that every include and asset path resolves as it does officially. Nothing official is edited or copied."""
 from pathlib import Path
 
-OFFICIAL_XMLS = Path(__import__('os').environ.get('LONG_DEXJOCO_SRC') or '/home/ywang/rax/DexJoCo') / 'dexjoco/dexjoco/sim/envs/xmls'   # the checkout the runtime python imports
+OFFICIAL_XMLS = Path(__import__('os').environ.get('LONG_DEXJOCO_SRC') or __import__('os').environ.get('DRILL_DEXJOCO_SRC') or (Path.home() / 'rax/DexJoCo')) / 'dexjoco/dexjoco/sim/envs/xmls'   # the checkout the runtime python imports
 SCENE = 'arena_arm_hand_microwave_cook.xml'
 NAME = 'arena_arm_hand_cook_pack.xml'
 ANCHOR = '<include file="robocasa_microwave.xml" />'

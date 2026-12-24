@@ -6,9 +6,9 @@ without its runtime, give it a private runtime whose Python environments are a r
 """
 import argparse,hashlib,json,os,shutil,subprocess,sys
 from pathlib import Path
-# (another host: the LONG_... variables of ../dexjoco_long/host_paths.py)
-SOURCE=Path(os.environ.get('LONG_SOURCE_CHECKOUT') or '/home/ywang/assembly-manual-20261203/drill/checkout')
-ENVS=Path(os.environ.get('LONG_ENVS') or '/home/ywang/rax/runtime-dexjoco/envs')
+# Configure via LONG_* (or DRILL_RAX_DEXJOCO / DRILL_DEXJOCO_*) environment variables; see ../dexjoco_long/host_paths.py
+SOURCE=Path(os.environ.get('LONG_SOURCE_CHECKOUT') or os.environ.get('DRILL_RAX_DEXJOCO') or (Path.home() / 'rax/rax-dexjoco'))
+ENVS=Path(os.environ.get('LONG_ENVS') or os.environ.get('DRILL_DEXJOCO_ENVS') or (SOURCE / 'runtime/envs'))
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('root',type=Path);p.add_argument('--source',type=Path,default=SOURCE)

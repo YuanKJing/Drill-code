@@ -18,7 +18,7 @@ inner loop may use:
   controller and the worker pool bit for bit; ACCEL.md has the numbers).
 
 Runs under the DexJoCo runtime python (mujoco 3.4):
-    PYTHONPATH=/home/ywang/rax/imprint /home/ywang/rax/rax-dexjoco/runtime/envs/dexjoco/bin/python -m newstruct.sim --check
+    PYTHONPATH=harness-src/imprint "$NEWSTRUCT_RAX/runtime/envs/dexjoco/bin/python" -m newstruct.sim --check
 """
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ from .caps import WIDE, step_cap, wide  # noqa: F401  (the per-task step cap; ``
 
 # The RAX checkout whose DexJoCo configs are read here and whose services bridge/ctx_shim.py imports. NEWSTRUCT_RAX
 # names another one (a task variant must be installed in the checkout the harness reads).
-RAX = Path(os.environ.get("NEWSTRUCT_RAX") or "/home/ywang/rax/rax-dexjoco")
+RAX = Path(os.environ.get("NEWSTRUCT_RAX") or os.environ.get("DRILL_RAX_DEXJOCO") or (Path.home() / "rax/rax-dexjoco"))
 # task -> (official env name, env module)
 TASKS = {
     "bimanual_block_stack6": ("bimanual_block_stack6", "services.dexjoco.block_stack_env"),

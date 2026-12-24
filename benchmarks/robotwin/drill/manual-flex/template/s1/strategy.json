@@ -1,0 +1,43 @@
+{
+ "version": "template-1",
+ "execution_contract": "advisory-v2",
+ "max_executed_steps": 12,
+ "steps": [
+  {
+   "id": "approach",
+   "subgoal": "above_object",
+   "primitive": "approach",
+   "args": {
+    "arm": "right",
+    "object": "@target_object",
+    "offset": [
+     0,
+     0,
+     "$P.approach_height"
+    ],
+    "grip": "$P.grip_open"
+   },
+   "retries": 1
+  },
+  {
+   "id": "grasp",
+   "subgoal": "object_located",
+   "primitive": "grasp",
+   "args": {
+    "arm": "right",
+    "grip": "$P.grip_closed"
+   },
+   "retries": 0
+  },
+  {
+   "id": "lift",
+   "subgoal": "object_lifted",
+   "primitive": "lift",
+   "args": {
+    "arm": "right",
+    "height": "$P.lift_height"
+   },
+   "retries": 0
+  }
+ ]
+}

@@ -95,6 +95,8 @@ def generate(ck,source):
     print(json.dumps({'checkout':str(ck),'task':cfg.TASK,'N':cfg.N,'cap':cfg.STEP_CAP}))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('checkout',type=Path);p.add_argument('--source',type=Path,default=Path('/home/ywang/rax/DexJoCo'));a=p.parse_args()
-    if a.checkout.resolve()==Path('/home/ywang/rax/rax-dexjoco').resolve():raise SystemExit('Refuse shared checkout')
+    import os
+    p=argparse.ArgumentParser();p.add_argument('checkout',type=Path);p.add_argument('--source',type=Path,default=Path(os.environ.get('LONG_DEXJOCO_SRC') or os.environ.get('DRILL_DEXJOCO_SRC') or (Path.home() / 'rax/DexJoCo')));a=p.parse_args()
+    shared=Path(os.environ.get('DRILL_RAX_DEXJOCO') or (Path.home() / 'rax/rax-dexjoco')).resolve()
+    if a.checkout.resolve()==shared or (a.checkout / '.git').exists():raise SystemExit('Refuse shared checkout or git working tree')
     generate(a.checkout.resolve(),a.source.resolve())

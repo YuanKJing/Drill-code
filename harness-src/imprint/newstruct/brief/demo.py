@@ -27,7 +27,11 @@ CONTROL_DT = 0.02
 # The robot model for the hand FK: the full DexJoCo model (operator side), or, where the sources are not readable (the
 # agent's sandbox), the hands-only kinematics shipped next to this file (harness/newstruct/build_hand_model.py; the
 # same FK to 1e-15 m).
-ROBOT_XML = Path("/home/ywang/rax/DexJoCo/dexjoco/dexjoco/sim/envs/xmls/panda_allegro_bimanual.xml")
+ROBOT_XML = Path(
+    __import__("os").environ.get("LONG_DEXJOCO_SRC")
+    or __import__("os").environ.get("DRILL_DEXJOCO_SRC")
+    or (Path.home() / "rax/DexJoCo")
+) / "dexjoco/dexjoco/sim/envs/xmls/panda_allegro_bimanual.xml"
 if (Path(__file__).with_name("hand_kinematics.xml")).is_file():
     ROBOT_XML = Path(__file__).with_name("hand_kinematics.xml")
 FINGERS = ("ff", "mf", "rf", "th")

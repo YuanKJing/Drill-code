@@ -110,7 +110,9 @@ def generate(ck,source,n=None,side=None,cap=None):
     print(json.dumps({'checkout':str(ck),'task':cfg.TASK,'N':cfg.N,'side':cfg.SIDE,'mass':cfg.MASS,'cap':cfg.STEP_CAP}))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('checkout',type=Path);p.add_argument('--source',type=Path,default=Path(__import__('os').environ.get('LONG_DEXJOCO_SRC') or '/home/ywang/rax/DexJoCo'))
+    import os
+    p=argparse.ArgumentParser();p.add_argument('checkout',type=Path);p.add_argument('--source',type=Path,default=Path(os.environ.get('LONG_DEXJOCO_SRC') or os.environ.get('DRILL_DEXJOCO_SRC') or (Path.home() / 'rax/DexJoCo')))
     p.add_argument('--n',type=int);p.add_argument('--side',type=float);p.add_argument('--cap',type=int);a=p.parse_args()
-    if a.checkout.resolve()==Path('/home/ywang/rax/rax-dexjoco').resolve() or Path('/home/ywang/rax').resolve() in a.checkout.resolve().parents:raise SystemExit('Refuse shared checkout')
+    shared=Path(os.environ.get('DRILL_RAX_DEXJOCO') or (Path.home() / 'rax/rax-dexjoco')).resolve()
+    if a.checkout.resolve()==shared or (a.checkout / '.git').exists():raise SystemExit('Refuse shared checkout or git working tree')
     generate(a.checkout.resolve(),a.source.resolve(),a.n,a.side,a.cap)

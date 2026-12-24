@@ -1,0 +1,55 @@
+{
+ "version": "template-0",
+ "robot": {
+  "observe": "libero_observe",
+  "step": "libero_step",
+  "hold": "libero_hold"
+ },
+ "objects": {
+  "target_object": {
+   "role": "object to pick",
+   "locator": "color_depth",
+   "cues": {
+    "camera": "agentview",
+    "hsv_lo": [
+     170,
+     120,
+     70
+    ],
+    "hsv_hi": [
+     10,
+     255,
+     255
+    ]
+   },
+   "source": "demo",
+   "note": "replace cues after checking them on demo frames and own observations"
+  }
+ },
+ "subgoals": {
+  "object_located": {
+   "check": "located",
+   "args": {
+    "object": "target_object"
+   }
+  },
+  "above_object": {
+   "check": "located",
+   "args": {
+    "object": "target_object"
+   }
+  },
+  "object_lifted": {
+   "check": "lifted",
+   "args": {
+    "object": "target_object",
+    "min_rise": 0.04
+   }
+  }
+ },
+ "success": [
+  "object_lifted"
+ ],
+ "success_timing": "fill in from the task's success rule (TASK.md) and the demonstrations",
+ "demonstrator_hints": []
+}

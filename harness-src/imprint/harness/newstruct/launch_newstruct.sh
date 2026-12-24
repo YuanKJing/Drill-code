@@ -2,7 +2,7 @@
 # New-structure conditions N0 / N1 / N3 (imprint/newstruct/DESIGN.md): one RAX session with Claude or Codex on a wide task, RAX's
 # own expert episodes OFF (goal images only, as (a)), plus the skill learn-with-demo-structure-<v> (our demo copies with
 # real-robot information only, the five-block template, the brief tools, the simulator-service client), the sandbox
-# additionally denied /home/ywang/rax and /home/ywang/rapid_port, and the inner-loop simulator service next to it.
+# additionally denied operator paths and $HOME/rax, and the inner-loop simulator service next to it.
 # Formal: 150 episodes, 4 workers, as the (b) runs. NEWSTRUCT_FORMAL_EPISODES (default 150) sets another number of formal
 # layouts (the first N of the same held-out collection); the cell launchers pass MAIN2_FORMAL_EPISODES through it.
 #   launch_newstruct.sh <rax-dexjoco checkout> <RAX_RUNTIME_ROOT> <imprint dir> <task> <n0|n1|n3|d0|d1|w0|d0r|d1r|w3|d1r3|d3> <sim gpu> <episodes> <marker file>
@@ -76,7 +76,7 @@ fi
 PROVIDER_HOME=${NEWSTRUCT_PROVIDER_HOME:-$HOME/.config/rax-newstruct}
 PROFILE=${NEWSTRUCT_PROFILE:-openai}
 case "$AGENT" in
-  claude) PROVIDER=claude-login; EXTRA=() ;;
+  claude) PROVIDER=${NEWSTRUCT_PROVIDER:-claude-login}; EXTRA=() ;;
   codex) PROVIDER=custom; EXTRA=(--provider-home "$PROVIDER_HOME" --profile "$PROFILE") ;;
   *) echo "CONFIGURE FAILED: NEWSTRUCT_AGENT must be claude or codex"; exit 1 ;;
 esac
@@ -108,7 +108,7 @@ cp "$RUNTIME/newstruct-manifests/${TASK}_$VAR.json" "$D/newstruct_skill_manifest
 # socket dir and the Python environments).
 # the project tree, the RAPID port and the /data work dirs, whatever imprint copy this launch uses (a frozen copy
 # under ~/rax/frozen must not narrow it); only existing paths
-HIDE=${NEWSTRUCT_HIDE:-"$HOME/rax $(realpath "$IMPRINT/..") $HOME/rapid_port /data/ywang"}
+HIDE=${NEWSTRUCT_HIDE:-"$HOME/rax $(realpath "$IMPRINT/..")"}
 HIDE="$HIDE $PROVIDER_HOME"
 PRIVATE_TMP=0
 if [ "${NEWSTRUCT_PRIVATE_TMP:-0}" = 1 ]; then

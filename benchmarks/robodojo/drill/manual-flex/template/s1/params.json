@@ -1,0 +1,27 @@
+{
+ "version": "template-1",
+ "P.approach_height": {
+  "value": 0.15,
+  "tested": [],
+  "source": "own",
+  "note": "m of the wrist above the object's centre (the fingertips are 0.12 m ahead of the wrist)"
+ },
+ "P.lift_height": {
+  "value": 0.1,
+  "tested": [],
+  "source": "own",
+  "note": "m to raise the held object"
+ },
+ "P.grip_open": {
+  "value": 1.0,
+  "tested": [],
+  "source": "own",
+  "note": "gripper command, open"
+ },
+ "P.grip_closed": {
+  "value": 0.0,
+  "tested": [],
+  "source": "own",
+  "note": "gripper command that holds the object"
+ }
+}

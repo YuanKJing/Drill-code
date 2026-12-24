@@ -2,7 +2,7 @@
 
 A RAX controller's ``main(ctx)`` only talks MCP: ``ctx.call(tool, **arguments)`` returns
 ``{"content": [{"type": "text", "text": <JSON>}, <image blocks>]}`` or raises ``RuntimeError("MCP tool failed: ...")``.
-The replies are built here by RAX's own code, imported read-only from the checkout (/home/ywang/rax/rax-dexjoco):
+The replies are built here by RAX's own code, imported read-only from the checkout ($NEWSTRUCT_RAX):
 
 - the episode: ``services/dexjoco/session.py`` ``DexjocoSession`` (observation, calibration, depth, ``chunk_step``,
   ``hold``, frames, termination and success), subclassed only to run on a newstruct ``Sim(images=True)``
@@ -31,7 +31,7 @@ In-process use (the inner loop runs a program through the same interface it is d
 Run a bundle (its controller.py) on formal layouts, as RAX's sandbox runs it (runtime.py JSON-RPC over stdin/stdout,
 the host Python the sandbox uses, the same environment variables and resource limits):
 
-    PYTHONPATH=/home/ywang/rax/imprint /home/ywang/rax/rax-dexjoco/runtime/envs/dexjoco/bin/python \\
+    PYTHONPATH=harness-src/imprint "$NEWSTRUCT_RAX/runtime/envs/dexjoco/bin/python" \\
         -m newstruct.bridge.ctx_shim --bundle <dir> --task bimanual_hanoi_wide --layouts 0 2 4 \\
         --workspace-path code/hanoi --out results.jsonl --log-dir logs [--trace]
 """
@@ -56,7 +56,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-RAX = Path(os.environ.get("NEWSTRUCT_RAX") or "/home/ywang/rax/rax-dexjoco")  # as newstruct.sim.RAX
+RAX = Path(os.environ.get("NEWSTRUCT_RAX") or os.environ.get("DRILL_RAX_DEXJOCO") or (Path.home() / "rax/rax-dexjoco"))  # as newstruct.sim.RAX
 HOST_PYTHON = RAX / "runtime/envs/host/bin/python"  # the sandbox runs bundles with the supervisor's (host) Python
 RUNTIME_API = RAX / "auto_research_agent/api/runtime.py"  # the controller runtime the sandbox mounts at api/runtime.py
 os.environ.setdefault("MUJOCO_GL", "egl")

@@ -14,7 +14,7 @@
 # A real-mode session with sim units:<U> gets --real-mode --unit-budget U --commands <variant>; its ping must carry
 # total_units U (the count is read back from the ledger at a restart).
 # Variant d3 (Drill v3): --real-mode --unit-budget U --commands d3 (units only); its ping must list practice and digest and neither tune nor ledger.
-# The service imports RAX's services from the checkout newstruct/sim.py names (/home/ywang/rax/rax-dexjoco), not from
+# The service imports RAX's services from the checkout newstruct/sim.py names ($NEWSTRUCT_RAX), not from
 # <rax-dexjoco checkout>, unless NEWSTRUCT_RAX is set in the caller's environment; for the longer Hanoi tasks
 # (bimanual_hanoi3_wide / bimanual_hanoi4_wide / bimanual_hanoi7_wide) it is set to <rax-dexjoco checkout>, where the
 # launch installed them.

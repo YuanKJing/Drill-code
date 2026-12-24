@@ -21,7 +21,7 @@
 # Every file is written beside its target and renamed into place: a process that imports the checkout meanwhile sees
 # the old or the new file, never a partial one.
 # Refused while a session is live (session_live.py) in the given runtime. When the checkout is the one the harness
-# itself reads (newstruct/sim.py RAX: /home/ywang/rax/rax-dexjoco unless NEWSTRUCT_RAX is set), also while a session
+# itself reads (newstruct/sim.py RAX: $HOME/rax/rax-dexjoco unless NEWSTRUCT_RAX is set), also while a session
 # is live in any runtime listed in HANOI_LONG_RUNTIMES (default: this project's runtime roots on this host): the
 # inner-loop service of EVERY new-structure session imports RAX's services from that checkout, whatever checkout
 # launched the session, and a real-mode service starts a fresh worker process (fresh imports) every 60 episodes.
@@ -35,8 +35,8 @@ LIVE="$HERE/../newstruct/session_live.py"
 
 if [ "${HANOI_LONG_FORCE:-0}" != 1 ]; then
   ROOTS=("$RT")
-  if [ "$CK" = "$(realpath -m "${NEWSTRUCT_RAX:-/home/ywang/rax/rax-dexjoco}")" ]; then
-    for R in ${HANOI_LONG_RUNTIMES:-/home/ywang/rax/runtime-dexjoco /home/ywang/rax/runtime /data/ywang/rax-runtime-dexjoco}; do
+  if [ "$CK" = "$(realpath -m "${NEWSTRUCT_RAX:-$HOME/rax/rax-dexjoco}")" ]; then
+    for R in ${HANOI_LONG_RUNTIMES:-"$HOME/rax/runtime-dexjoco" "$HOME/rax/runtime"}; do
       ROOTS+=("$R")
     done
   fi

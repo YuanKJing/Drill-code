@@ -30,12 +30,12 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-# The four inputs of a root. The defaults are the paths of the host run 1 was made on; another machine sets the
-# environment variables (ops/README.md, ops/check_host.sh) or passes --source / --harness-source / --demos.
-SOURCE = Path(os.environ.get('D11_SOURCE_CHECKOUT') or '/home/ywang/assembly-manual-20261203/drill/checkout')   # the lineage of every session since 2026-12-03
-ENVS = Path(os.environ.get('D11_ENVS') or '/home/ywang/rax/runtime-dexjoco/envs')
-DEMOS = Path(os.environ.get('D11_DEMOS') or '/home/ywang/rax/runtime-dexjoco/reference-demos/dexjoco')
-HARNESS = Path(os.environ.get('D11_HARNESS_SRC') or '/data/ywang/demo3-20261208/src/imprint')               # git archive of branch ywang at 0851104
+REPO_ROOT = HERE.parents[2]
+# The four inputs of a root. Set D11_* (or DRILL_RAX_DEXJOCO / DRILL_DEXJOCO_*) or pass --source / --harness-source / --demos.
+SOURCE = Path(os.environ.get('D11_SOURCE_CHECKOUT') or os.environ.get('DRILL_RAX_DEXJOCO') or (Path.home() / 'rax/rax-dexjoco'))
+ENVS = Path(os.environ.get('D11_ENVS') or os.environ.get('DRILL_DEXJOCO_ENVS') or (SOURCE / 'runtime/envs'))
+DEMOS = Path(os.environ.get('D11_DEMOS') or os.environ.get('DRILL_DEXJOCO_DEMOS') or (Path.home() / 'rax/runtime-dexjoco/reference-demos/dexjoco'))
+HARNESS = Path(os.environ.get('D11_HARNESS_SRC') or (REPO_ROOT / 'harness-src/imprint'))
 
 
 def sha(path):

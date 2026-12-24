@@ -1,7 +1,7 @@
 """Install bimanual_cook_deliver into a PRIVATE RAX checkout; shared DexJoCo and the shared checkout stay read-only.
 (../../cook_pack/install.py with this task's names and patch markers; both tasks can be installed in one checkout.)
 
-    python -B install.py /absolute/private/checkout [--source /home/ywang/rax/DexJoCo] [--cap N]
+    python -B install.py /absolute/private/checkout [--source $LONG_DEXJOCO_SRC] [--cap N]
 
 Writes, inside the checkout only:
 - services/dexjoco/cook_deliver_scene/: this task's scene file (scene.py: the official microwave scene text with the
@@ -21,7 +21,7 @@ import shutil
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SHARED = Path('/home/ywang/rax/rax-dexjoco')
+SHARED = Path(__import__('os').environ.get('DRILL_RAX_DEXJOCO') or (Path.home() / 'rax/rax-dexjoco'))
 import sys
 sys.path.insert(0, str(HERE))
 
@@ -100,7 +100,7 @@ def generate(ck, source, cap=None):
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('checkout', type=Path)
-    p.add_argument('--source', type=Path, default=Path(__import__('os').environ.get('LONG_DEXJOCO_SRC') or '/home/ywang/rax/DexJoCo'))
+    p.add_argument('--source', type=Path, default=Path(__import__('os').environ.get('LONG_DEXJOCO_SRC') or __import__('os').environ.get('DRILL_DEXJOCO_SRC') or (Path.home() / 'rax/DexJoCo')))
     p.add_argument('--cap', type=int)
     a = p.parse_args()
     if a.checkout.resolve() == SHARED.resolve() or (a.checkout / '.git').exists():

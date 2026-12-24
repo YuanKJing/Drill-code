@@ -2,7 +2,7 @@
 
 imprint/newstruct names its tasks literally (reset, rest test, scene truth, judge, step cap). This script copies
 ``<source>/newstruct``, ``<source>/harness`` and ``<source>/experience`` (a tree that has the six-block support, e.g.
-``git -C /home/ywang/rax archive ywang imprint/newstruct imprint/harness imprint/experience | tar -x -C <dir>``) to
+(for example ``harness-src/imprint`` in this repository) to
 ``<dest>/imprint`` and ADDS the new task in the copy only (every other task keeps its code):
 
 - wherever the harness treats ``bimanual_microwave_cook`` by scene (seed-only official reset draw, a fresh

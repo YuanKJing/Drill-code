@@ -46,15 +46,22 @@ PY
 case "$TOP" in ''|BAD) echo "REFUSED: $ROOT was not prepared for $TASK, or its experts dir is not exactly the three official experts"; exit 1;; esac
 [ -n "$(ls "$RUNTIME/reference-demos/dexjoco/$TASK/experts")" ] || echo "NOTE: $TASK has no experts in this root: a launch WITHOUT demonstrations and goal images"
 if [ "$MODE" = run ]; then
-  [ -n "${CLAUDE_CODE_OAUTH_TOKEN:-}" ] || { echo 'REFUSED: supply the credential inline: CLAUDE_CODE_OAUTH_TOKEN="$(cat ~/.config/rax/claude-experiment.token)" launch_drill.sh <root> <task> run'; exit 1; }
+  if [ "${NEWSTRUCT_AGENT:-claude}" = claude ] && [ -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ] && [ -z "${ANTHROPIC_API_KEY:-}" ] && [ -z "${OPENROUTER_API_KEY:-}" ]; then
+    echo 'REFUSED: set CLAUDE_CODE_OAUTH_TOKEN (default provider claude-login), ANTHROPIC_API_KEY (with NEWSTRUCT_PROVIDER=anthropic), or OPENROUTER_API_KEY (with NEWSTRUCT_PROVIDER=openrouter)'
+    exit 1
+  fi
   FREE=$(df -BG --output=avail "$RUNTIME/" | tail -1 | tr -dc 0-9)
   [ "$FREE" -ge "${D11_MIN_FREE_GB:-60}" ] || { echo "REFUSED: only $FREE GB free where the runtime is (need ${D11_MIN_FREE_GB:-60})"; exit 1; }
 else
-  unset CLAUDE_CODE_OAUTH_TOKEN
+  unset CLAUDE_CODE_OAUTH_TOKEN ANTHROPIC_API_KEY OPENROUTER_API_KEY
 fi
 export PYTHONDONTWRITEBYTECODE=1
 export PATH="$CHECKOUT/runtime/envs/host/bin:$HOME/.local/bin:$PATH"
-export NEWSTRUCT_AGENT=claude NEWSTRUCT_EFFORT=xhigh NEWSTRUCT_CLAUDE_MODEL=claude-opus-5-5
+export NEWSTRUCT_AGENT=${NEWSTRUCT_AGENT:-claude} NEWSTRUCT_EFFORT=${NEWSTRUCT_EFFORT:-xhigh} NEWSTRUCT_CLAUDE_MODEL=${NEWSTRUCT_CLAUDE_MODEL:-claude-opus-5-5}
+if [ "$NEWSTRUCT_AGENT" = claude ] && [ -z "${NEWSTRUCT_PROVIDER:-}" ] && [ -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ]; then
+  if [ -n "${ANTHROPIC_API_KEY:-}" ]; then export NEWSTRUCT_PROVIDER=anthropic
+  elif [ -n "${OPENROUTER_API_KEY:-}" ]; then export NEWSTRUCT_PROVIDER=openrouter; fi
+fi
 export NEWSTRUCT_SIM=units:24 NEWSTRUCT_SERVICE_WORKERS=1
 # RAX's own official protocol of the task: the 150 official evaluation episodes, 4 formal workers
 export NEWSTRUCT_FORMAL_EPISODES=150 NEWSTRUCT_FORMAL_WORKERS=4
@@ -64,7 +71,7 @@ export NEWSTRUCT_RETRY=1 NEWSTRUCT_RETRY_GUIDANCE=manual-general32-v1
 export NEWSTRUCT_EXPERIENCE=general-v1 NEWSTRUCT_OBSERVER=1 NEWSTRUCT_RAX="$CHECKOUT"
 # Sandbox read denials: the project tree, every work directory, this root (RAX re-allows the workspace, the run tree,
 # the robot socket directory and the Python environments), the credential and provider folders, other experiments.
-HIDE="$HOME/rax /data/ywang $ROOT $HOME/.config/rax $HOME/.config/rax-newstruct $HOME/.config/rax-newstruct-official $HOME/rapid_port"
+HIDE="$HOME/rax $ROOT $HOME/.config/rax $HOME/.config/rax-newstruct $HOME/.config/rax-newstruct-official"
 for d in "$HOME"/microwave-pilot-* "$HOME"/assembly-manual-* "$HOME"/assembly-original-* "$HOME"/assembly-guidance-* "$HOME"/block-stack-* "$HOME"/cook-pack-* "$HOME"/dexjoco11-*; do
   [ -e "$d" ] && HIDE="$HIDE $d"
 done

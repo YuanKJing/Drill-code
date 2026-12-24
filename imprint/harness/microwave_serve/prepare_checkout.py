@@ -24,10 +24,10 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-# (another host: the LONG_... variables of ../dexjoco_long/host_paths.py)
-SOURCE = Path(os.environ.get('LONG_SOURCE_CHECKOUT') or '/home/ywang/assembly-manual-20261203/drill/checkout')
-ENVS = Path(os.environ.get('LONG_ENVS') or '/home/ywang/rax/runtime-dexjoco/envs')
-DEMOS = Path(os.environ.get('LONG_MICROWAVE_DEMOS') or '/data/ywang/mw-claude-20261207/drill-r1/runtime/reference-demos/dexjoco/bimanual_microwave_cook')
+# Configure via LONG_* (or DRILL_RAX_DEXJOCO / DRILL_DEXJOCO_*) environment variables; see ../dexjoco_long/host_paths.py
+SOURCE = Path(os.environ.get('LONG_SOURCE_CHECKOUT') or os.environ.get('DRILL_RAX_DEXJOCO') or (Path.home() / 'rax/rax-dexjoco'))
+ENVS = Path(os.environ.get('LONG_ENVS') or os.environ.get('DRILL_DEXJOCO_ENVS') or (SOURCE / 'runtime/envs'))
+DEMOS = Path(os.environ.get('LONG_MICROWAVE_DEMOS') or (Path(os.environ.get('DRILL_DEXJOCO_DEMOS') or (Path.home() / 'rax/runtime-dexjoco/reference-demos/dexjoco')) / 'bimanual_microwave_cook'))
 
 
 def sha(path):

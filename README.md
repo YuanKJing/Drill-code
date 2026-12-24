@@ -6,34 +6,78 @@ Drill is a framework for coding agents that learn robot programs by trial and er
 
 ## Method
 
-From one or a few demos, a coding agent writes a program whose stages can each be checked, paused and resumed.
+From one or a few demos, a coding agent writes a 5-part program (`spec.json`, `strategy.json`, `params.json`, `verify.py`, and perception/primitive modules) whose stages can each be checked, paused at rest states, resumed, and retried locally.
 
 [![Drill learns a task in five steps: learn, check, drill, retry, run](assets/drill-method.webp)](https://yuankjing.github.io/Drill-project-page/#method)
 
-## What is included
+## What Is Included (v1 — Simulation Benchmarks)
 
-This is v1 of the code; we will keep cleaning it up and add the complete simulation and real-robot branches here.
+This release covers all **four simulation benchmarks** on top of [RAX](https://github.com/robot-agent-exploration/rax). Real-robot adaptation will follow in a future release.
 
-| Part | What it contains | Path |
+| Benchmark / Component | Tasks & Scope | Path |
 | --- | --- | --- |
-| Drill core | Practice service, stage judge, simulator and program runtime | `harness-src/imprint/newstruct/` |
-| Agent interface | Agent skill, command-line tools and launch scripts | `harness-src/imprint/harness/newstruct/` |
-| Long-horizon tasks | Hanoi7, Stack6, Stack9, Cook Pack, Microwave Serve, Cook Deliver | `imprint/harness/dexjoco_long/` |
-| Official DexJoCo tasks | The 11 tasks of the benchmark | `imprint/harness/dexjoco11/` |
+| **Drill Core (DexJoCo)** | 5-block runtime, practice service, stage judge, CLI tools, skills | `harness-src/imprint/` |
+| **DexJoCo Official** | 11 official DexJoCo tasks (single-arm & bimanual) | `imprint/harness/dexjoco11/` |
+| **DexJoCo Long-Horizon** | 6 staged tasks: Hanoi7, Stack6, Stack9, Cook Pack, Microwave Serve, Cook Deliver | `imprint/harness/dexjoco_long/` |
+| **RoboTwin 2.0** | 50 official tasks (`demo_clean` & `demo_randomized` C2R), RAX backend + Drill `manual-flex` & shared budget | `benchmarks/robotwin/` |
+| **LIBERO-10** | 10 official `libero_10` tasks (50 official init states), RAX backend + one-arm Drill `manual-flex` | `benchmarks/libero/` |
+| **RoboDojo** | 7 RAX benchmark tasks (+ custom), `robodojo_rest` patch + Drill `manual-flex` & shared budget | `benchmarks/robodojo/` |
+| **Setup & Preflight** | RAX bootstrapper, environment checker, offline unit test suite | `scripts/`, `docs/SETUP.md`, `tests/` |
 
-## Usage
+## Quick Start
 
-Drill runs on Linux with an NVIDIA GPU, on top of [DexJoCo](https://github.com/brave-eai/dexjoco).
+See [docs/SETUP.md](docs/SETUP.md) for complete installation instructions (RAX, simulators, demonstrations, and API keys).
+
+### 1. Check your environment
 
 ```bash
-# prepare a workspace for one task
-python3 imprint/harness/dexjoco_long/prepare_root.py <root> --task bimanual_hanoi7_wide
-
-# start the agent
-bash imprint/harness/dexjoco_long/launch_drill.sh <root> bimanual_hanoi7_wide run
+python3 scripts/check_env.py
 ```
 
-The header of each script lists the inputs it needs. A full setup guide will come with the complete code.
+### 2. DexJoCo (Official & Long-Horizon)
+
+```bash
+# Bootstrap a fresh public RAX (dexjoco/native) checkout once
+python3 scripts/bootstrap_rax_dexjoco.py ~/rax/rax-dexjoco
+
+# Prepare a workspace for one long-horizon or official task
+python3 imprint/harness/dexjoco_long/prepare_root.py ~/runs/hanoi7 --task bimanual_hanoi7_wide
+
+# Dry check (no model call), then run
+bash imprint/harness/dexjoco_long/launch_drill.sh ~/runs/hanoi7 bimanual_hanoi7_wide dry
+bash imprint/harness/dexjoco_long/launch_drill.sh ~/runs/hanoi7 bimanual_hanoi7_wide run
+```
+
+### 3. RoboTwin 2.0 / LIBERO-10 / RoboDojo
+
+```bash
+# RoboTwin 2.0 (50 tasks)
+python3 benchmarks/robotwin/prepare_cell.py \
+    --rax ~/rax/rax-dexjoco --dest ~/runs/rt-handover_block_random \
+    --task handover_block_random --mode drill --episodes 16
+
+# LIBERO-10 (10 tasks)
+python3 benchmarks/libero/prepare_cell.py \
+    --rax ~/rax/rax-dexjoco --dest ~/runs/lb-kitchen4_bowl_drawer \
+    --task kitchen4_bowl_drawer --mode drill --episodes 16
+
+# RoboDojo (on RAX robodojo-behavior/native)
+python3 benchmarks/robodojo/prepare_cell.py \
+    --rax ~/rax/rax-robodojo --dest ~/runs/rd-make_kong \
+    --task make_kong --mode drill --episodes 32
+```
+
+Each `prepare_cell.py` writes `CELL.json` with the exact `configure_auto_research.py` command for that cell.
+
+### 4. Run Offline Unit Tests (CPU-Only)
+
+```bash
+pytest -v
+```
+
+## License
+
+Drill is released under the [MIT License](LICENSE). Third-party benchmark license notices live in [LICENSES/](LICENSES/).
 
 ## Citation
 
@@ -44,5 +88,3 @@ The header of each script lists the inputs it needs. A full setup guide will com
   year   = {2026}
 }
 ```
-
-**This is v1. The complete code is being organized and will be released here.**

@@ -40,8 +40,8 @@ import threading
 import time
 from pathlib import Path
 
-RAX = Path(os.environ.get("NEWSTRUCT_RAX") or "/home/ywang/rax/rax-dexjoco")  # as newstruct.sim.RAX
-RUNTIME = Path(os.environ.get("NEWSTRUCT_RAX_RUNTIME") or "/home/ywang/rax/runtime-dexjoco")
+RAX = Path(os.environ.get("NEWSTRUCT_RAX") or os.environ.get("DRILL_RAX_DEXJOCO") or (Path.home() / "rax/rax-dexjoco"))  # as newstruct.sim.RAX
+RUNTIME = Path(os.environ.get("NEWSTRUCT_RAX_RUNTIME") or (RAX / "runtime"))
 HOST_PYTHON = RAX / "runtime/envs/host/bin/python"
 IMPRINT = Path(__file__).resolve().parents[2]
 # configuration.json of ywang (b) r2 on bimanual_hanoi_wide (session 898dd7e27b, sulab1), the formal setup every
