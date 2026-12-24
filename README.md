@@ -1,4 +1,4 @@
-# Drill: Not Every Trial Deserves a Token
+# Not Every Trial Deserves a Token: Accelerating Robot Agents with Local Drilling
 
 ![Overview of Drill](assets/drill-overview.webp)
 
