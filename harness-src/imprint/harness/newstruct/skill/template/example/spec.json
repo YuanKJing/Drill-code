@@ -1,0 +1,11 @@
+{
+  "task": "any",
+  "note": "FORMAT EXAMPLE ONLY, not a solution of any task: one hard phase brings the right flange to a point above an object, given in that object's heading frame, and checks the distance. The object name 'OBJECT' is a placeholder (the example falls back to the first object pose in the world).",
+  "objects": ["OBJECT"],
+  "phases": [
+    {"name": "reach_above", "primitive": "reach_above", "args": {"object": "OBJECT"}, "check": "near",
+     "hard": true, "search": ["offset"], "retries": 0, "on_fail": "abort"}
+  ],
+  "success": null,
+  "library_lookup": "nn"
+}

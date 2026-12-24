@@ -1,0 +1,8 @@
+{
+  "task": "",
+  "note": "S: the objects the program uses, the ordered phases and the final success check. A phase: {name, primitive, args, check, hard, search, retries, on_fail}; see SKILL.md.",
+  "objects": [],
+  "phases": [],
+  "success": null,
+  "library_lookup": "nn"
+}
