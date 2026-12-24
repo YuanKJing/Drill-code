@@ -12,6 +12,8 @@ From one or a few demos, a coding agent writes a program whose stages can each b
 
 ## What is included
 
+This is v1 of the code; we will keep cleaning it up and add the complete simulation and real-robot branches here.
+
 | Part | What it contains | Path |
 | --- | --- | --- |
 | Drill core | Practice service, stage judge, simulator and program runtime | `harness-src/imprint/newstruct/` |
