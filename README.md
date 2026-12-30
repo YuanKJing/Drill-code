@@ -62,8 +62,8 @@ The header of each script lists the inputs it needs. A full setup guide will com
 
 | Branch | Setting | Contents | Status |
 | --- | --- | --- | --- |
-| `real/piper` | 🦾&nbsp;Real | Dual-arm Piper: two arms with parallel grippers. The real-robot workflow. | 🚧&nbsp;in&nbsp;progress |
-| `real/sharpa` | 🦾&nbsp;Real | Sharpa dexterous hands: the dexterous manipulation workflow, with the agent combined with [DexFly](https://github.com/gcfy63821/dexfly-code). | 🚧&nbsp;in&nbsp;progress |
-| `real/astribot` | 🦾&nbsp;Real | Astribot: the workflow for the humanoid robot. | 🚧&nbsp;in&nbsp;progress |
+| `real/piper` | 🦾&nbsp;Real | Dual-arm Piper: two arms with parallel grippers. The real-robot workflow. | 🚧 in&nbsp;progress |
+| `real/sharpa` | 🦾&nbsp;Real | Sharpa dexterous hands: the dexterous manipulation workflow, with the agent combined with [DexFly](https://github.com/gcfy63821/dexfly-code). | 🚧 in&nbsp;progress |
+| `real/astribot` | 🦾&nbsp;Real | Astribot: the workflow for the humanoid robot. | 🚧 in&nbsp;progress |
 
 **This is v1. The complete code is being organized and will be released here.**
