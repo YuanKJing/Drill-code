@@ -1,5 +1,7 @@
 # Not Every Trial Deserves a Token: Accelerating Robot Agents with Local Drilling
 
+**🤖 The real-robot code is being organized. Star ⭐ this repo to follow the latest updates!**
+
 ![Overview of Drill](assets/drill-overview.webp)
 
 Drill is a framework for coding agents that learn robot programs by trial and error. When a robot fails late in a task, retesting an edit can mean replaying every earlier step. Drill lets the agent retest only that stage from a saved rest state, and lets the program retry a missed grasp in place without a model call. See the [project page](https://yuankjing.github.io/Drill-project-page/) for the method and demonstrations.
@@ -50,7 +52,7 @@ The header of each script lists the inputs it needs. A full setup guide will com
 | # | Robot | Code to release |
 | --- | --- | --- |
 | 1 | Dual-arm Piper | Real-robot workflow |
-| 2 | Dexterous hands | Dexterous manipulation workflow, with the agent combined with DexFly |
+| 2 | Dexterous hands | Dexterous manipulation workflow, with the agent combined with [DexFly](https://github.com/gcfy63821/dexfly-code) |
 | 3 | Astribot | Humanoid robot workflow |
 
 **This is v1. The complete code is being organized and will be released here.**
