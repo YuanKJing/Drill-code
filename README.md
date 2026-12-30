@@ -2,8 +2,6 @@
 
 **🤖 The real-robot code is being organized. Star ⭐ this repo to follow the latest updates!**
 
-![Overview of Drill](assets/drill-overview.webp)
-
 Drill is a framework for coding agents that learn robot programs by trial and error. When a robot fails late in a task, retesting an edit can mean replaying every earlier step. Drill lets the agent retest only that stage from a saved rest state, and lets the program retry a missed grasp in place without a model call. See the [project page](https://yuankjing.github.io/Drill-project-page/) for the method and demonstrations.
 
 ## Method
