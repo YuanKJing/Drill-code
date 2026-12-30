@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 11 415 180" width="415" height="180">
+  <title>Drill</title>
+  <g fill="none" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M35,176 L35,26" stroke="#11b8a4"/>
+    <path d="M35,26 H68 A75,75 0 0 1 68,176 H35" stroke="#12a5c6"/>
+    <path d="M203,76 L203,176" stroke="#2e8cf2"/>
+    <path d="M203,128 A52,52 0 0 1 255,76 H262" stroke="#3f72f6"/>
+    <path d="M310,80 L310,176" stroke="#5f5cf3"/>
+    <path d="M365,26 L365,176" stroke="#8150ee"/>
+    <path d="M420,26 L420,176" stroke="#a045e9"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="35" cy="176" r="5.5"/>
+    <circle cx="35" cy="26" r="5.5"/>
+    <circle cx="203" cy="76" r="5.5"/>
+    <circle cx="203" cy="128" r="5.5"/>
+    <circle cx="310" cy="80" r="5.5"/>
+    <circle cx="365" cy="26" r="5.5"/>
+    <circle cx="420" cy="26" r="5.5"/>
+  </g>
+  <circle cx="310" cy="34" r="17" fill="#f7a80a"/>
+  <circle cx="310" cy="34" r="9.5" fill="none" stroke="#fff" stroke-width="3"/>
+</svg>

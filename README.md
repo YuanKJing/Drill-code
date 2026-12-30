@@ -1,6 +1,19 @@
+<div align="center">
+
+<img src="assets/drill-logo.svg" alt="Drill logo" width="210">
+
 # Not Every Trial Deserves a Token: Accelerating Robot Agents with Local Drilling
 
+![Paper](https://img.shields.io/badge/Paper-coming%20soon-b31b1b) [![Project webpage](https://img.shields.io/badge/Project-webpage-00a3a6)](https://yuankjing.github.io/Drill-project-page/) [![Robot videos](https://img.shields.io/badge/Robot-videos-blue)](https://yuankjing.github.io/Drill-project-page/#demos) [![Film](https://img.shields.io/badge/Overview-film-6f42c1)](https://yuankjing.github.io/Drill-project-page/#film)
+
 **🤖 The real-robot code is being organized. Star ⭐ this repo to follow the latest updates!**
+
+</div>
+
+> [Not Every Trial Deserves a Token: Accelerating Robot Agents with Local Drilling](https://yuankjing.github.io/Drill-project-page/) \
+> [Junqi Jing](https://yuankjing.github.io/JunqiJing/)<sup>1\*</sup>, [Yuyang Wang](https://scholar.google.com/citations?user=ngpg42wAAAAJ)<sup>2\*</sup>, [Mingyuan Jia](https://benjamin0227.github.io/)<sup>1,3\*</sup>, [Yuxiang Xie](https://openreview.net/profile?id=~Yuxiang_Xie5)<sup>4,1</sup>, [Ruoqu Chen](https://ruoqu.cc/)<sup>3</sup>, [Liangliang](https://openreview.net/profile?id=~Liangliang1)<sup>5</sup>, [Pingyue Sheng](https://scholar.google.com/citations?user=9VMVcJQAAAAJ)<sup>1,3</sup>, [Jiaxin Fang](https://jxfang04.github.io/self-page/)<sup>6,1</sup>, [Xiaoyan Cong](https://oliver-cong02.github.io/)<sup>7</sup>, [Weikang Wan](https://wkwan7.github.io/)<sup>1†</sup>, [Mengdi Xu](https://www.mengdixu.me/)<sup>3†</sup>, [Yuxiang Gao](https://about.yuxiang.io/)<sup>1†</sup> \
+> <sup>1</sup>COCOMatrix &nbsp; <sup>2</sup>California Institute of Technology &nbsp; <sup>3</sup>Tsinghua University &nbsp; <sup>4</sup>The Chinese University of Hong Kong, Shenzhen &nbsp; <sup>5</sup>Shanghai Jiao Tong University &nbsp; <sup>6</sup>Fudan University &nbsp; <sup>7</sup>Brown University \
+> <sup>\*</sup>Equal contribution &nbsp; <sup>†</sup>Corresponding authors
 
 Drill is a framework for coding agents that learn robot programs by trial and error. When a robot fails late in a task, retesting an edit can mean replaying every earlier step. Drill lets the agent retest only that stage from a saved rest state, and lets the program retry a missed grasp in place without a model call. See the [project page](https://yuankjing.github.io/Drill-project-page/) for the method and demonstrations.
 
@@ -47,10 +60,10 @@ The header of each script lists the inputs it needs. A full setup guide will com
 
 ## To do
 
-| # | Robot | Code to release |
-| --- | --- | --- |
-| 1 | Dual-arm Piper | Real-robot workflow |
-| 2 | Dexterous hands | Dexterous manipulation workflow, with the agent combined with [DexFly](https://github.com/gcfy63821/dexfly-code) |
-| 3 | Astribot | Humanoid robot workflow |
+| Branch | Setting | Contents | Status |
+| --- | --- | --- | --- |
+| `real/piper` | 🦾&nbsp;Real | Dual-arm Piper: two arms with parallel grippers. The real-robot workflow. | 🚧&nbsp;in&nbsp;progress |
+| `real/sharpa` | 🦾&nbsp;Real | Sharpa dexterous hands: the dexterous manipulation workflow, with the agent combined with [DexFly](https://github.com/gcfy63821/dexfly-code). | 🚧&nbsp;in&nbsp;progress |
+| `real/astribot` | 🦾&nbsp;Real | Astribot: the workflow for the humanoid robot. | 🚧&nbsp;in&nbsp;progress |
 
 **This is v1. The complete code is being organized and will be released here.**
