@@ -45,4 +45,12 @@ The header of each script lists the inputs it needs. A full setup guide will com
 }
 ```
 
+## To do
+
+| # | Robot | Code to release |
+| --- | --- | --- |
+| 1 | Dual-arm Piper | Real-robot workflow |
+| 2 | Dexterous hands | Dexterous manipulation workflow, with the agent combined with DexFly |
+| 3 | Astribot | Humanoid robot workflow |
+
 **This is v1. The complete code is being organized and will be released here.**
