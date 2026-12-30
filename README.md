@@ -23,6 +23,14 @@ From one or a few demos, a coding agent writes a program whose stages can each b
 
 [![Drill learns a task in five steps: learn, check, drill, retry, run](assets/drill-method.webp)](https://yuankjing.github.io/Drill-project-page/#method)
 
+## To do
+
+| Branch | Setting | Contents | Status |
+| --- | --- | --- | --- |
+| `real/piper` | 🦾&nbsp;Real | Dual-arm Piper: two arms with parallel grippers. The real-robot workflow. | 🚧 in&nbsp;progress |
+| `real/sharpa` | 🦾&nbsp;Real | Sharpa dexterous hands: the dexterous manipulation workflow, with the agent combined with [DexFly](https://github.com/gcfy63821/dexfly-code). | 🚧 in&nbsp;progress |
+| `real/astribot` | 🦾&nbsp;Real | Astribot: the workflow for the humanoid robot. | 🚧 in&nbsp;progress |
+
 ## What is included
 
 This is v1 of the code; we will keep cleaning it up and add the complete simulation and real-robot branches here.
@@ -57,13 +65,5 @@ The header of each script lists the inputs it needs. A full setup guide will com
   year   = {2026}
 }
 ```
-
-## To do
-
-| Branch | Setting | Contents | Status |
-| --- | --- | --- | --- |
-| `real/piper` | 🦾&nbsp;Real | Dual-arm Piper: two arms with parallel grippers. The real-robot workflow. | 🚧 in&nbsp;progress |
-| `real/sharpa` | 🦾&nbsp;Real | Sharpa dexterous hands: the dexterous manipulation workflow, with the agent combined with [DexFly](https://github.com/gcfy63821/dexfly-code). | 🚧 in&nbsp;progress |
-| `real/astribot` | 🦾&nbsp;Real | Astribot: the workflow for the humanoid robot. | 🚧 in&nbsp;progress |
 
 **This is v1. The complete code is being organized and will be released here.**
